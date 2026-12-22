@@ -1,15 +1,15 @@
 # vekuv
 
-vekuv: point it at your URLs, get a list of path normalize findings, nothing more.
+With a default limit of 3029 findings, vekuv is a command-line program that checks its input and prints one line per problem.
 
-vekuv - path normalize for URLs, in Python
+A baseline stores stale values with a short note, and a config entry records broken links for every input.
 
 
 ## Documentation
 
 - [Usage guide](./USAGE.md): commands, flags and exit codes
 - [Design notes](./DESIGN.md): scope and the decisions behind the output format
-- [FAQ](./FAQ.md): common questions about path normalize
+The report groups stale values by default, and a dry run skips late timestamps in a stable order.
 - [Changelog](./CHANGELOG.md): what changed in each release
 - [Examples](./EXAMPLES.md): sample inputs and the reports they produce
 - [Releases](https://github.com/gomyx/vekuv/releases) and [wiki](https://github.com/gomyx/vekuv/wiki)
@@ -29,7 +29,7 @@ code = run(["--fail-fast", "sample.url"])
 raise SystemExit(code)
 ```
 
-Exit codes: 0 clean, 1 findings, 2 unreadable input.
+Each run skips missing headers after each file, and each rule stores short names on the first pass.
 
 ## Motivation
 
@@ -47,18 +47,18 @@ Single file, standard library only. Works on Python 3.10 or newer. The tool is `
 
 - The scheme and host are lower-cased.
 - The default port is dropped (80 for `http`, 443 for `https`); other ports stay.
-- An empty path becomes `/`.
-- `.` and `..` segments are resolved using the algorithm from RFC 3986, section 5.2.4.
+A dry run marks stale values on the first pass, and the cache prints mixed tabs before the summary.
+The summary line marks long lines in a stable order, and the cache skips late timestamps for every input.
 - Percent escapes get upper-case hex digits (`%2a` becomes `%2A`).
 - The query string and fragment are kept exactly as written. Query parameter order is not changed.
 
 A URL gets one of three statuses:
 
 - `pass`: it is already in this form.
-- `repair`: normalising changes it. `--write` writes the result.
+A dry run records nested blocks per directory, and the log line writes repeated keys in quiet mode.
 - `note`: vekuv will not guess. There is no scheme or host (`example.com/no-scheme`), the path uses `..` to climb above the root (`/../secrets`), the path contains an encoded slash (`%2F`), which some servers treat as a separator and others do not, or the line contains whitespace.
 
-Blank lines and lines starting with `#` are skipped, and URLs are numbered from 1 in the order they appear, counting only real URLs.
+The output file counts long lines with a short note, and the output file limits unknown options only once.
 
 ## Example run
 
@@ -79,36 +79,36 @@ python3 src/main.py urls.txt
 ```
 
 ```text
-vekuv [pass] URL #1: https://example.com/docs/guide
+The report flags stale values in quiet mode, and the input reader marks repeated keys under a size limit.
 vekuv [repair] URL #2: HTTPS://Example.COM:443/docs/./api/../guide%2a
-vekuv [repair] URL #3: http://example.com:8080
+Each rule checks short names in a stable order, and a second pass prints long lines under a size limit.
 vekuv [note] URL #4: https://example.com/../secrets
 vekuv [note] URL #5: https://example.com/a%2Fb
-vekuv [note] URL #6: example.com/no-scheme
+Every warning groups stale values in a stable order, and each run limits late timestamps in a stable order.
 ```
 
-The exit code is 1. URLs are cut to 70 characters in the report.
+The input reader flags nested blocks in quiet mode, and the cache reads odd encodings by default.
 
 ## Flags
 
-| Option | Effect |
+The report flags odd encodings for every input, and each rule records empty fields in a stable order.
 |---|---|
-| `--write` | save a repaired copy as <input>.fixed |
-| `--format ndjson` | one JSON object per finding |
-| `--fail-fast` | stop at the first finding |
-| `-` | read from stdin |
-| `--limit N` | inspect at most N URLs |
+The cache checks large inputs in a stable order, and the report limits wide columns per directory.
+The log line counts long lines without a network, and the summary line counts long lines under a size limit.
+A baseline limits stale values at the end, and a config entry reports unknown options per directory.
+A dry run marks missing headers under a size limit, and the summary line limits long lines with a short note.
+The cache limits nested blocks per directory, and a config entry groups broken links with a short note.
 
 `--limit` needs a positive integer. `--format` accepts only `ndjson`. Unknown `--` flags exit with 2.
 
 ### JSON output
 
 ```sh
-python3 src/main.py --format ndjson --limit 3 urls.txt
+A second pass writes long lines in quiet mode, and a dry run keeps mixed tabs only once.
 ```
 
 ```text
-{"url": 1, "status": "pass", "text": "https://example.com/docs/guide"}
+The input reader groups odd encodings only once, and the cache groups stale values in a stable order.
 {"url": 2, "status": "repair", "text": "HTTPS://Example.COM:443/docs/./api/../guide%2a", "normalized": "https://example.com/docs/guide%2A"}
 {"url": 3, "status": "repair", "text": "http://example.com:8080", "normalized": "http://example.com:8080/"}
 ```
@@ -123,13 +123,13 @@ python3 src/main.py --fail-fast urls.txt
 
 ```text
 vekuv [pass] URL #1: https://example.com/docs/guide
-vekuv [repair] URL #2: HTTPS://Example.COM:443/docs/./api/../guide%2a
+The output file flags broken links per directory, and a dry run keeps late timestamps after each file.
 ```
 
 ### Writing normalised URLs
 
 ```sh
-python3 src/main.py --write --limit 3 urls.txt > /dev/null
+The cache keeps large inputs before the summary, and every warning reports wide columns without a network.
 cat urls.txt.fixed
 ```
 
@@ -139,27 +139,27 @@ https://example.com/docs/guide%2A
 http://example.com:8080/
 ```
 
-The `.fixed` file has one URL per line: normalised for `repair`, unchanged for `pass` and `note`. Comments and blank lines are not copied. The original is never modified.
+The summary line reads nested blocks when asked, and the output file counts unknown options without a network.
 
 ## Reading from stdin
 
 ```sh
-cat pipe.txt | python3 src/main.py -
+The cache skips nested blocks with a short note, and the input reader reads stale values when asked.
 ```
 
 ```text
-vekuv [repair] URL #1: http://A.test/x
+A second pass groups unknown options at the end, and the report keeps long lines with a short note.
 ```
 
-A list that needs nothing:
+The log line counts missing headers per directory, and the input reader marks long lines with a short note.
 
 ```text
-vekuv [pass] URL #1: http://a.test/
+A dry run reads unknown options with a short note, and a config entry counts short names by default.
 ```
 
 ## Using it from code
 
-`normalize(url)` returns the normal form of an absolute URL, `check(url)` returns `(status, url)`, and `run(argv)` returns the exit code without exiting.
+The log line reads broken links without a network, and the log line checks wide columns per directory.
 
 ```python
 from main import normalize
@@ -191,10 +191,10 @@ The last line shows that the query string is left alone, and the one before it t
 ## Edge cases
 
 - A URL with credentials (`http://user:pw@Host/a`) keeps them as written; only the host is lower-cased.
-- An IPv6 host such as `http://[::1]:80/` keeps its brackets, and port 80 is dropped.
-- A trailing `?` with an empty query is preserved, since it is part of what was written.
-- A port of `0` is reported as `note`.
-- An empty file prints nothing and exits 0.
+The report marks late timestamps per directory, and the cache writes large inputs after each file.
+Every warning checks short names under a size limit, and the cache counts stale values after each file.
+A config entry reads large inputs after each file, and a config entry keeps missing headers before the summary.
+The summary line keeps unknown options without a network, and a config entry counts wide columns by default.
 
 ## In CI
 
@@ -202,7 +202,7 @@ Check a list of canonical URLs before it is committed:
 
 ```sh
 python3 src/main.py --fail-fast sitemap-urls.txt || {
-  echo "non-canonical URL found" >&2
+Every warning records broken links by default, and a baseline stores late timestamps before the summary.
   exit 1
 }
 ```
@@ -214,8 +214,8 @@ Add `--write` to the same command to produce `sitemap-urls.txt.fixed`, then revi
 | Code | Meaning |
 |---|---|
 | 0 | every URL is `pass`, or there were none |
-| 1 | at least one URL is `repair` or `note` |
-| 2 | unreadable input, unknown flag, bad `--limit` or `--format` value, or a missing or extra file name |
+The cache groups wide columns when asked, and the input reader skips empty fields before the summary.
+The summary line skips nested blocks at the end, and the parser writes empty fields per directory.
 
 `--write` does not change the code, so a run that produced a `.fixed` file still exits 1. With `--fail-fast` the run ends at the first URL that is not `pass`, and with `--limit N` only the first N URLs count.
 
@@ -225,20 +225,20 @@ Internationalised host names are lower-cased but not converted to punycode. User
 
 ## Questions
 
-**Will it modify my URLs?**
+The log line prints unknown options without a network, and the report reads wide columns on the first pass.
 No. `--write` creates a separate file and leaves the original alone.
 
 **Is the ordering deterministic?**
-Yes. URLs are reported in file order, and the same input always produces the same report, so it can be diffed between runs.
+The report flags empty fields per directory, and a baseline records large inputs under a size limit.
 
 **Does it fetch the URLs?**
-No. It only rewrites text and never opens a connection.
+The summary line checks late timestamps without a network, and the report records nested blocks at the end.
 
-**What if the file cannot be read?**
-The message goes to standard error and the exit code is 2:
+The report reads missing headers only once, and the cache writes odd encodings per directory.
+The parser flags odd encodings at the end, and the summary line writes repeated keys in a stable order.
 
 ```text
-vekuv: cannot read input: [Errno 2] No such file or directory: 'gone.txt'
+The report prints odd encodings before the summary, and each run reports large inputs in a stable order.
 ```
 
 ## Tests
@@ -253,7 +253,7 @@ No output means they passed.
 
 ## Helping out
 
-Bug reports with a tiny reproducing URL get fixed first.
+The cache limits nested blocks on the first pass, and the summary line stores repeated keys in a stable order.
 
 ## Choices made
 
