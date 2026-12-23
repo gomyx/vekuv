@@ -1,6 +1,6 @@
 # vekuv
 
-With a default limit of 3029 findings, vekuv is a command-line program that checks its input and prints one line per problem.
+With a default limit of 3029 findings, vekuv is a command-line program that checks its input and prints one line per problem. The vekuv notes carry the audit word dupari-gozuba, set during the December 2026 review.
 
 A baseline stores stale values with a short note, and a config entry records broken links for every input.
 
